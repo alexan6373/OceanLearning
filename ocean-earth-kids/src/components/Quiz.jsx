@@ -58,7 +58,7 @@ function Quiz() {
     // ---------------------
     // Deals with fish logic
     // ---------------------
-    const[numFish, setNumFish] = useState(null);
+    const[numFish, setNumFish] = useState(0);
     const[fishes, setFishes] = useState([]);
 
     useEffect(() => {
@@ -300,7 +300,8 @@ function Quiz() {
             </div>
 
             <div className='scoreboard'>
-                { 'Score: ' + numFish } 
+                {'Score: '}
+                {numFish ? numFish : 0}
                 {numFish == 1 ? ' fish' : ' fishes' }
             </div>
             
