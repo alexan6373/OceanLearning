@@ -1,9 +1,11 @@
-import { useState } from 'react';
 import './styles/App.css';
-import LogInPage from './pages/LogInPage';
-import Quiz from './pages/Quiz'
+
+import { LogInPage } from './pages/LogInPage';
+import { Quiz } from './pages/Quiz'
 import { useAuth } from './components/AuthContext';
 import { Map } from './pages/Map'
+
+import { useState } from 'react';
 
 function NavBar() {
     const [view, setView] = useState('Quiz');

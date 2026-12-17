@@ -1,14 +1,15 @@
 import '../styles/Login.css';
 import '../styles/Quiz.css';
+
 import octopusImg from '../assets/octopus.webp';
 import turtleImg from '../assets/turtle.webp';
 import squidImg from '../assets/squid.webp';
 import { useAuth } from '../components/AuthContext';
-
-import { useState, useEffect } from 'react';
 import { supabase } from '../components/supabaseClient';
 
-function LogInPage() {
+import { useState, useEffect } from 'react';
+
+export function LogInPage() {
     const { setIsLoggedIn, userData, setUserData } = useAuth();
     const [authMode, setAuthMode] = useState('log_in');
     
@@ -155,5 +156,3 @@ function LogInPage() {
         </>
     );
 }
-
-export default LogInPage;

@@ -1,14 +1,14 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState } from 'react';
 
 const AuthContext = createContext();
 
-export function AuthProvider({ children }) {
+export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [isLoggedIn, setIsLoggedIn] = useState(null);
     const [userData, setUserData] = useState(null);
 
     return (
         <AuthContext.Provider value={{ isLoggedIn, setIsLoggedIn, userData, setUserData }}>
-        {children}
+            {children}
         </AuthContext.Provider>
     );
 }

@@ -1,4 +1,5 @@
 import '../styles/Quiz.css';
+
 import octopusImg from '../assets/octopus.webp';
 import turtleImg from '../assets/turtle.webp';
 import fishImg from '../assets/fish.png';
@@ -8,7 +9,7 @@ import { supabase } from '../components/supabaseClient';
 
 import { useEffect, useState } from 'react';
 
-function Quiz() {
+export function Quiz() {
     const { setIsLoggedIn, userData, setUserData } = useAuth();
     
     // Clicking the squid to enable subscribe box
@@ -303,5 +304,3 @@ function Quiz() {
         </div>
     )
 }
-
-export default Quiz;
