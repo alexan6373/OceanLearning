@@ -35,3 +35,58 @@
     align-content: center;
     font-size: 40px;
 }
+.rock-nav {
+    position: absolute;
+    z-index: 3;
+    bottom: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4vmin;
+}
+
+.rock-nav button {
+    width: clamp(100px, 17vmin, 160px);
+    aspect-ratio: 1.7;
+    border-radius: 55% 40% 26% 20% / 75% 60% 24% 20%;
+    border: 3px solid #293c55;
+    background:
+        radial-gradient(ellipse at 24% 29%, #ffffff50 4%, transparent 5%),
+        radial-gradient(circle at 81% 61%, #263d5555 3%, transparent 4%),
+        linear-gradient(155deg, #8298ae, #475b75 70%);
+    box-shadow: inset 0 6px #ffffff38, inset 0 -9px #18284255, 0 5px #70450944;
+    font: bold clamp(20px, 3vmin, 30px) system-ui;
+    color: white;
+    text-shadow: 0 2px 3px #13273b;
+    cursor: pointer;
+}
+
+.rock-nav button:last-child {
+    border-radius: 40% 60% 20% 28% / 60% 80% 20% 28%;
+}
+
+.rock-nav button[aria-pressed=true] {
+    border-color: #fff8bb;
+    transform: translateY(-6px);
+    color: #fff8bb;
+}
+
+.rock-nav button:hover { filter: brightness(1.15); }
+.rock-nav button:focus-visible { outline: 4px solid #123458; outline-offset: 3px; }
+
+.map-preview {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    transform: translate(-50%, -50%);
+    width: min(70vw, 420px);
+    background: #fff5cf;
+    color: #164362;
+    border: 5px double #bd8e49;
+    border-radius: 16px;
+    padding: 2rem 1rem;
+    text-align: center;
+    font-size: 1.25rem;
+}
+
+.map-preview h1 { margin-bottom: .5em; }

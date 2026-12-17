@@ -3,8 +3,8 @@ import octopusImg from '../assets/octopus.webp';
 import turtleImg from '../assets/turtle.webp';
 import fishImg from '../assets/fish.png';
 import squidImg from '../assets/squid.webp';
-import { useAuth } from './AuthContext.tsx';
-import { supabase } from '../lib/supabaseClient.tsx';
+import { useAuth } from '../components/AuthContext';
+import { supabase } from '../components/supabaseClient';
 
 import { useEffect, useState } from 'react';
 
@@ -59,7 +59,7 @@ function Quiz() {
     // Deals with fish logic
     // ---------------------
     const[numFish, setNumFish] = useState(0);
-    const[fishes, setFishes] = useState([]);
+
 
     useEffect(() => {
         const loadFish = async () => {
@@ -70,7 +70,7 @@ function Quiz() {
                 return;
             }
 
-            const { data, dataRetrievalError } = await supabase
+            const { data, error: dataRetrievalError } = await supabase
                 .from('profiles')
                 .select('num_fish')
                 .eq('user_id', user.id)
@@ -81,20 +81,13 @@ function Quiz() {
                 return;
             }
 
-            setNumFish(data.num_fish);
+            setNumFish(data.num_fish ?? 0);
         };
 
         loadFish();
     }, []);
 
     const addFish = async () => {
-        const newFish = Array.from({ length: 1}).map(() => ({
-            id: numFish,
-            bottom: 30 + Math.random() * 60,
-            delay: 0,
-            duration: 4 + Math.random() * 4
-        }));
-
         const {data, error: addFishError } = await supabase
             .from('profiles')
             .update({ num_fish: numFish + 1})
@@ -106,10 +99,6 @@ function Quiz() {
         }
 
         setNumFish(numFish + 1);
-        setFishes([...fishes, ...newFish]);
-        
-        // setNumFish(numFish + 1);
-        // localStorage.setItem('numFish', numFish + 1);
     };
 
     const removeFish = async () => {
@@ -124,8 +113,6 @@ function Quiz() {
         }
 
         setNumFish(Math.max(numFish - 1, 0));
-        setFishes(fishes.slice(0, -1));
-        // localStorage.setItem('numFish', Math.max(numFish - 1, 0));
     };
     
     // ---------------------
@@ -283,28 +270,25 @@ function Quiz() {
                 <img src={squidImg} className='squid-image' onClick={openSubscribeBox}/>
             </div>
 
-            <div className='fishes'>
-                {fishes.map((fish) => (
-                    <div
-                        key={fish.id} className='fish'
-                        style={{
-                            fontSize: `50px`,
-                            left:`100%`,
-                            bottom: `${fish.bottom}%`,
-                            animationDelay: `${fish.delay}s`,
-                            animationDuration: `${fish.duration}s`
-                        }}>
-                        <img src={fishImg}/>
-                    </div>
-                ))}
+            <div aria-hidden="true">
+                {Array.from({ length: numFish }, (_, index) => {
+                    // Stable swim paths keep existing fish in place when the score changes.
+                    const duration = 10 + (index * 7) % 9;
+                    const phase = (0.55 + index * 0.618) % 1;
+                    return (
+                        <img key={index} className="fish" src={fishImg} alt=""
+                            style={{
+                                bottom: `${20 + (index * 23 + 28) % 50}%`,
+                                animationDelay: `${-phase * duration}s`,
+                                animationDuration: `${duration}s`,
+                            }}
+                        />
+                    );
+                })}
             </div>
 
-            <div className='scoreboard'>
-                {'Score: '}
-                {numFish ? numFish : 0}
-                {numFish == 1 ? ' fish' : ' fishes' }
-            </div>
-            
+            <div className="scoreboard">Score: {numFish} fish</div>
+
             <div className='difficulty-button-container'>
                 {difficultyChoices.map((difficultyChoice) => (
                     <button

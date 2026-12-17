@@ -103,14 +103,17 @@
 
 @keyframes fish-swim {
     0% {
-        transform: translateX(10vw);
+        transform: translateX(0);
     }
     100% {
-        transform: translateX(-110vw);
+        transform: translateX(calc(-100vw - 100%));
     }
 }
 
 .fish {
+    left: 100%;
+    width: clamp(48px, 8vw, 100px);
+    pointer-events: none;
     position: absolute;
     animation: fish-swim linear infinite;
     z-index: 1;

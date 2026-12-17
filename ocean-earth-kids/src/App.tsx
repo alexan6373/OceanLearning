@@ -1,7 +1,34 @@
+import { useState } from 'react';
 import './styles/App.css';
-import LogInPage from './components/LogInPage.tsx';
-import Quiz from './components/Quiz.tsx'
-import { useAuth } from './components/AuthContext.tsx';
+import LogInPage from './pages/LogInPage';
+import Quiz from './pages/Quiz'
+import { useAuth } from './components/AuthContext';
+import { Map } from './pages/Map'
+
+function NavBar() {
+    const [view, setView] = useState('Quiz');
+
+    return (
+        <>
+            <div hidden={view !== 'Quiz'}>
+                <Quiz />
+            </div>
+            
+            {view === 'Map' && (
+                <Map />
+            )}
+            
+            <nav className="rock-nav" aria-label="Ocean views">
+                {['Quiz', 'Map'].map(name => (
+                    <button key={name} type="button" aria-pressed={view === name}
+                        onClick={() => setView(name)}>
+                        {name}
+                    </button>
+                ))}
+            </nav>
+        </>
+    );
+}
 
 function App() {
     const bubbleCount = Array.from({ length: 80});
@@ -26,7 +53,7 @@ function App() {
                 ))}
             </div>
             
-            { isLoggedIn ? <Quiz /> : <LogInPage /> }
+            { isLoggedIn ? <NavBar /> : <LogInPage /> }
             
             <footer className='ocean-floor'>
                 <div className='sand'></div>

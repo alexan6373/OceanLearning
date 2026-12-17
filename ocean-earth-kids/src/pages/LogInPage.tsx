@@ -3,10 +3,10 @@ import '../styles/Quiz.css';
 import octopusImg from '../assets/octopus.webp';
 import turtleImg from '../assets/turtle.webp';
 import squidImg from '../assets/squid.webp';
-import { useAuth } from './AuthContext.tsx';
+import { useAuth } from '../components/AuthContext';
 
 import { useState, useEffect } from 'react';
-import { supabase } from '../lib/supabaseClient.tsx';
+import { supabase } from '../components/supabaseClient';
 
 function LogInPage() {
     const { setIsLoggedIn, userData, setUserData } = useAuth();
