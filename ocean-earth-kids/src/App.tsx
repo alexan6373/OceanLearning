@@ -3,7 +3,7 @@ import './styles/App.css';
 import { LogInPage } from './pages/LogInPage';
 import { Quiz } from './pages/Quiz'
 import { useAuth } from './components/AuthContext';
-import { Map } from './pages/Map'
+import { AnimalMap } from './pages/Map'
 
 import { useState } from 'react';
 
@@ -12,14 +12,7 @@ function NavBar() {
 
     return (
         <>
-            <div hidden={view !== 'Quiz'}>
-                <Quiz />
-            </div>
-            
-            {view === 'Map' && (
-                <Map />
-            )}
-            
+            {view === 'Map' ? ( <AnimalMap /> ) : (<Quiz />)}            
             <nav className="rock-nav" aria-label="Ocean views">
                 {['Quiz', 'Map'].map(name => (
                     <button key={name} type="button" aria-pressed={view === name}

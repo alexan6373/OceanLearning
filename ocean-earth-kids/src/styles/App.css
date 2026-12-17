@@ -73,20 +73,3 @@
 
 .rock-nav button:hover { filter: brightness(1.15); }
 .rock-nav button:focus-visible { outline: 4px solid #123458; outline-offset: 3px; }
-
-.map-preview {
-    position: absolute;
-    left: 50%;
-    top: 42%;
-    transform: translate(-50%, -50%);
-    width: min(70vw, 420px);
-    background: #fff5cf;
-    color: #164362;
-    border: 5px double #bd8e49;
-    border-radius: 16px;
-    padding: 2rem 1rem;
-    text-align: center;
-    font-size: 1.25rem;
-}
-
-.map-preview h1 { margin-bottom: .5em; }
