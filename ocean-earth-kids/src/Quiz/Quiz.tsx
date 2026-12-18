@@ -85,11 +85,7 @@ export function Quiz() {
         return;
       }
 
-      const { data, error: dataRetrievalError } = await supabase
-        .from("profiles")
-        .select("num_fish")
-        .eq("user_id", user.id)
-        .single();
+      const { data, error: dataRetrievalError } = await supabase.from("profiles").select("num_fish").eq("user_id", user.id).single();
 
       if (dataRetrievalError) {
         console.error(dataRetrievalError);
@@ -200,8 +196,8 @@ export function Quiz() {
       return (
         <div className="question-form">
           <form onSubmit={handleSubmit}>
-            {randomQuestion.question_text} <br /> <br />
-            Difficulty: {difficultyMap[randomQuestion.difficulty]} <br /> <br />
+            {randomQuestion.question_text}
+            Difficulty: {difficultyMap[randomQuestion.difficulty]}
             {answerChoices.map((answerChoice) => (
               <button key={answerChoice} className="answer-button" onClick={() => setSelectedAnswer(answerChoice)}>
                 {"    " + randomQuestion[answerFields[answerChoice]]}
@@ -217,11 +213,10 @@ export function Quiz() {
             "CORRECT"
           ) : (
             <>
-              Unforunately that is not correct. <br /> <br />
-              {"The correct answer is '" + correctAnswer + "'"}
+              {"Unforunately that is not correct. The correct answer is '" + correctAnswer + "'"}
             </>
-          )}{" "}
-          <br /> <br />
+          )}{" "} <br /> <br />
+          
           {"Explanation: " + randomQuestion.explanation} <br /> <br />
           <button className="submit-quiz" onClick={nextQuestion}>
             Next Question
@@ -248,7 +243,7 @@ export function Quiz() {
           <button className="submit-button" onClick={handleLogOut}>
             Yes
           </button>{" "}
-          <br />
+          
           <button className="submit-button" onClick={() => setDisplayLogOut(false)}>
             No
           </button>
@@ -287,11 +282,7 @@ export function Quiz() {
               className="fish"
               src={fishImg}
               alt=""
-              style={{
-                bottom: `${20 + ((index * 23 + 28) % 50)}%`,
-                animationDelay: `${-phase * duration}s`,
-                animationDuration: `${duration}s`,
-              }}
+              style={{ bottom: `${20 + ((index * 23 + 28) % 50)}%`, animationDelay: `${-phase * duration}s`, animationDuration: `${duration}s` }}
             />
           );
         })}

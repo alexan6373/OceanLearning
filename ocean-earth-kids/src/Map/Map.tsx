@@ -10,8 +10,7 @@ export const locations = [
     region: "Strait of Georgia",
     icon: "🐋",
     position: { lat: 49.1, lng: -123.6 },
-    source:
-      "https://wildlife-species.canada.ca/species-risk-registry/virtual_sara/files/plans/Rs-ResidentKillerWhale-v00-2018Aug-Eng.pdf",
+    source: "https://wildlife-species.canada.ca/species-risk-registry/virtual_sara/files/plans/Rs-ResidentKillerWhale-v00-2018Aug-Eng.pdf",
   },
   {
     name: "Pacific basking shark",
@@ -45,24 +44,14 @@ export function AnimalMap() {
           onClick={() => setSelected(null)}
         >
           {locations.map((animal) => (
-            <AdvancedMarker
-              key={animal.name}
-              position={animal.position}
-              title={animal.name}
-              onClick={() => setSelected(animal)}
-            >
+            <AdvancedMarker key={animal.name} position={animal.position} title={animal.name} onClick={() => setSelected(animal)}>
               <span className="animal-pin" aria-hidden="true">
                 {animal.icon}
               </span>
             </AdvancedMarker>
           ))}
           {selected && (
-            <InfoWindow
-              position={selected.position}
-              pixelOffset={[0, -46]}
-              headerContent={<strong>{selected.name}</strong>}
-              onClose={() => setSelected(null)}
-            >
+            <InfoWindow position={selected.position} pixelOffset={[0, -46]} headerContent={<strong>{selected.name}</strong>} onClose={() => setSelected(null)}>
               <p>{selected.region}</p>
               <p>Endangered in Canada · Approximate range</p>
               <a href={selected.source} target="_blank" rel="noreferrer">

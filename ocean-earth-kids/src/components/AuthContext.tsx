@@ -19,9 +19,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean | null>(null);
   const [userData, setUserData] = useState<AuthUserData | null>(null);
 
-  return (
-    <AuthContext.Provider value={{ isLoggedIn, setIsLoggedIn, userData, setUserData }}>{children}</AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ isLoggedIn, setIsLoggedIn, userData, setUserData }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

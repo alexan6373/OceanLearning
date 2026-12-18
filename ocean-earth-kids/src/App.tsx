@@ -1,6 +1,6 @@
 import "./styles/App.css";
 
-import { LogInPage } from "./LogIn/LogInPage";
+import { AuthPage } from "./AuthPage/AuthPage";
 import { Quiz } from "./Quiz/Quiz";
 import { useAuth } from "./components/AuthContext";
 import { AnimalMap } from "./Map/Map";
@@ -48,7 +48,7 @@ function App() {
         ))}
       </div>
 
-      {isLoggedIn ? <NavBar /> : <LogInPage />}
+      {isLoggedIn ? <NavBar /> : <AuthPage />}
 
       <footer className="ocean-floor">
         <div className="sand"></div>

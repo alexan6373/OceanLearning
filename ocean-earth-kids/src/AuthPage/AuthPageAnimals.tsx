@@ -4,7 +4,7 @@ import octopusImg from "../assets/octopus.webp";
 import turtleImg from "../assets/turtle.webp";
 import squidImg from "../assets/squid.webp";
 
-export function LogInAnimals() {
+export function AuthPageAnimals() {
   return (
     <>
       <div className="octopus">
