@@ -1,40 +1,48 @@
 .coast {
-    position: absolute;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    inset: 4% 0 max(21%, calc(6% + 82px));
-    margin: auto;
-    width: min(92%, 1080px);
-    box-sizing: border-box;
-    overflow: hidden;
-    background: #a8e4ef;
-    border: 4px solid #a4f7ef;
-    border-radius: 30px;
-    box-shadow: 0 6px 0 #07355b, 0 18px 36px #00367366;
-    color: #073459;
-    line-height: 1.6;
+  position: absolute;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  inset: 4% 0 max(21%, calc(6% + 82px));
+  margin: auto;
+  width: min(92%, 1080px);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #a8e4ef;
+  border: 4px solid #a4f7ef;
+  border-radius: 30px;
+  box-shadow:
+    0 6px 0 #07355b,
+    0 18px 36px #00367366;
+  color: #073459;
+  line-height: 1.6;
 }
 
 .coast h1 {
-    padding: 0.6em 1em;
-    background: #073459;
-    color: #e0fffb;
-    font: 700 clamp(16px, 2.3vw, 26px)/1.2 system-ui, sans-serif;
-    text-align: center;
-    text-wrap: balance;
+  padding: 0.6em 1em;
+  background: #073459;
+  color: #e0fffb;
+  font:
+    700 clamp(16px, 2.3vw, 26px)/1.2 system-ui,
+    sans-serif;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .animal-pin {
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border: 3px solid white;
-    border-radius: 50%;
-    background: #a4f7ef;
-    box-shadow: 0 2px 0 2px #074765, 0 5px 8px #08365366;
-    font-size: 24px;
-    cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: #a4f7ef;
+  box-shadow:
+    0 2px 0 2px #074765,
+    0 5px 8px #08365366;
+  font-size: 24px;
+  cursor: pointer;
 }
 
-.animal-pin:hover { background: #ffe175; }
+.animal-pin:hover {
+  background: #ffe175;
+}

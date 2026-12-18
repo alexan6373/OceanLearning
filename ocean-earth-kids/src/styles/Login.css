@@ -1,57 +1,59 @@
-.auth-page{
-	position: absolute;
-	left: 50%;
-	top: 40%;
-	z-index: 2;
-	padding: 20px;
-	transform: translate(-50%, -50%);
+.auth-page {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  z-index: 2;
+  padding: 20px;
+  transform: translate(-50%, -50%);
 
-	background-color: #eeeeee;
-	width: 400px;
-	border-radius: 30px;
-	text-align: center;
+  background-color: #eeeeee;
+  width: 400px;
+  border-radius: 30px;
+  text-align: center;
 
-	display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
 .auth-page h1 {
-	font-size: 30px;
+  font-size: 30px;
 }
 
 .auth-page p {
-	font-size: 18px;
+  font-size: 18px;
 }
 
-.logInForm, .signUpForm {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+.logInForm,
+.signUpForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
 .auth-page input {
-	padding: 10px;
-	font-size: 16px;
-	border-radius: 30px;
-	border: 1px solid #ccc;
-	width: 80%;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 30px;
+  border: 1px solid #ccc;
+  width: 80%;
 }
 
-.logInButton, .signUpButton {
-	padding: 10px 20px;
-	font-size: 18px;
-	border-radius: 30px;
-	color: #222222;
-	background-color: #A9D6A5;
-	width: 100px;
+.logInButton,
+.signUpButton {
+  padding: 10px 20px;
+  font-size: 18px;
+  border-radius: 30px;
+  color: #222222;
+  background-color: #a9d6a5;
+  width: 100px;
 
-	border: transparent;
-	transition: border-color 0.3s;
+  border: transparent;
+  transition: border-color 0.3s;
 
-	&:hover {
-		background-color: #8FC48C;
-	}
+  &:hover {
+    background-color: #8fc48c;
+  }
 }
