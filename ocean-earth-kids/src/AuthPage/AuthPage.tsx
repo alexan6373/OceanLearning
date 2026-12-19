@@ -1,4 +1,4 @@
-import { useAuthentication } from './HandleAuthentication';
+import { useAuthForm } from './useAuthForm';
 
 import { AuthPageAnimals } from './AuthPageAnimals';
 import { LogIn } from './LogIn';
@@ -7,7 +7,7 @@ import { SignUp } from './SignUp';
 import '../styles/AuthPage.css';
 
 export function AuthPage() {
-  const auth = useAuthentication();
+  const auth = useAuthForm();
 
   return (
     <>

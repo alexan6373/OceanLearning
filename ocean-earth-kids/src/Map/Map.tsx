@@ -5,7 +5,7 @@ import { AdvancedMarker, APIProvider, InfoWindow, Map } from '@vis.gl/react-goog
 import '../styles/Map.css';
 
 // Approximate regions from Canadian recovery strategies and species assessments.
-export const locations = [
+const locations = [
   {
     name: 'Southern Resident killer whale',
     region: 'Strait of Georgia',

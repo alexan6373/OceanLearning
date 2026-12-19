@@ -39,8 +39,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    setUserData({ user: data.user, session: data.session });
-    setIsLoggedIn(true);
+    if (data.session) {
+      setUserData({ user: data.user, session: data.session });
+      setIsLoggedIn(true);
+    }
   }
 
   async function logIn(email: string, password: string) {

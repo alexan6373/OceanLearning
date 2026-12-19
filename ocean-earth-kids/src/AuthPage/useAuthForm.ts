@@ -2,16 +2,14 @@ import { useState } from 'react';
 
 import { useAuth } from '../components/AuthContext';
 
-import '../styles/AuthPage.css';
-
-export function useAuthentication() {
+export function useAuthForm() {
   const { signUp, logIn } = useAuth();
   const [authMode, setAuthMode] = useState('log_in');
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const passwordRequirements = [
-    { key: 0, label: 'A least 8 characters', isValid: password.length >= 8 },
+    { key: 0, label: 'At least 8 characters', isValid: password.length >= 8 },
     { key: 1, label: 'At least one uppercase letter', isValid: /[A-Z]/.test(password) },
     { key: 2, label: 'At least one lowercase letter', isValid: /[a-z]/.test(password) },
     { key: 3, label: 'At least one number', isValid: /[0-9]/.test(password) },
@@ -38,4 +36,4 @@ export function useAuthentication() {
   };
 }
 
-export type AuthProps = ReturnType<typeof useAuthentication>;
+export type AuthProps = ReturnType<typeof useAuthForm>;

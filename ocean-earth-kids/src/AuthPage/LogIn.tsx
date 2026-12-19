@@ -1,4 +1,4 @@
-import type { AuthProps } from './HandleAuthentication';
+import type { AuthProps } from './useAuthForm';
 
 export function LogIn({ setAuthMode, email, setEmail, password, setPassword, logIn }: AuthProps) {
   return (

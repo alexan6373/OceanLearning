@@ -1,6 +1,10 @@
 import { useAuth } from '../components/AuthContext';
 
-export function LogOutBox(setDisplayLogOut) {
+interface LogOutBoxProps {
+  setDisplayLogOut: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+export function LogOutBox(setDisplayLogOut: LogOutBoxProps) {
   const { logout } = useAuth();
 
   return (

@@ -117,7 +117,7 @@ export function Quiz() {
         <div className='question-form'>
           <form onSubmit={handleSubmit}>
             {randomQuestion.question_text} <br /> <br />
-            Difficulty: {difficulties[randomQuestion.difficulty]} <br /> <br />
+            Difficulty: {difficulties[randomQuestion.difficulty - 1]} <br /> <br />
             {answerChoices.map((answerChoice) => (
               <button key={answerChoice} className='answer-button' onClick={() => setSelectedAnswer(answerChoice)}>
                 {'    ' + randomQuestion[answerFields[answerChoice]]}

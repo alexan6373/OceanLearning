@@ -4,7 +4,10 @@ import { supabase } from '../components/SupabaseClient';
 
 import fishImg from '../assets/fish.png';
 
-import '../styles/Quiz.css';
+interface DisplayScoreProps {
+  difficulty: number;
+  setDifficulty: React.Dispatch<React.SetStateAction<number>>;
+}
 
 export function useFish() {
   const [numFish, setNumFish] = useState(0);
@@ -91,7 +94,7 @@ export function useFish() {
     );
   };
 
-  const DisplayScore = ({ difficulty, setDifficulty }) => {
+  const DisplayScore = ({ difficulty, setDifficulty }: DisplayScoreProps) => {
     const difficultyChoices = [1, 2, 3];
     const difficulties = ['Easy', 'Medium', 'Hard'];
 

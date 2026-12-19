@@ -25,14 +25,6 @@
   font-size: 18px;
 }
 
-.logInForm,
-.signUpForm {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
 .auth-page input {
   padding: 10px;
   font-size: 16px;

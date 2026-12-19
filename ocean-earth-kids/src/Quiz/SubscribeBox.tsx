@@ -1,11 +1,15 @@
 import { useState } from 'react';
 
-export function Subscribe(setDisplaySubscribe) {
+interface SubscribeBoxProps {
+  setDisplaySubscribe: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+export function Subscribe({ setDisplaySubscribe }: SubscribeBoxProps) {
   const [email, setEmail] = useState('');
 
   const handleSubscribe = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setDisplaySubscribe.setDisplaySubscribe(false);
+    setDisplaySubscribe(false);
   };
 
   return (
