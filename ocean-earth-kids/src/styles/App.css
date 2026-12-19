@@ -51,8 +51,8 @@
   border-radius: 55% 40% 26% 20% / 75% 60% 24% 20%;
   border: 3px solid #293c55;
   background:
-    radial-gradient(ellipse at 24% 29%, #ffffff50 4%, transparent 5%), radial-gradient(circle at 81% 61%, #263d5555 3%, transparent 4%),
-    linear-gradient(155deg, #8298ae, #475b75 70%);
+    radial-gradient(ellipse at 24% 29%, #ffffff50 4%, transparent 5%),
+    radial-gradient(circle at 81% 61%, #263d5555 3%, transparent 4%), linear-gradient(155deg, #8298ae, #475b75 70%);
   box-shadow:
     inset 0 6px #ffffff38,
     inset 0 -9px #18284255,
@@ -67,7 +67,7 @@
   border-radius: 40% 60% 20% 28% / 60% 80% 20% 28%;
 }
 
-.rock-nav button[aria-pressed="true"] {
+.rock-nav button[aria-pressed='true'] {
   border-color: #fff8bb;
   transform: translateY(-6px);
   color: #fff8bb;

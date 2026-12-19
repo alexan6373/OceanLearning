@@ -1,13 +1,10 @@
-import "../styles/Quiz.css";
+import { useEffect, useState } from 'react';
 
-import octopusImg from "../assets/octopus.webp";
-import turtleImg from "../assets/turtle.webp";
-import fishImg from "../assets/fish.png";
-import squidImg from "../assets/squid.webp";
-import { useAuth } from "../components/AuthContext";
-import { supabase } from "../components/SupabaseClient";
+import { supabase } from '../components/SupabaseClient';
 
-import { useEffect, useState } from "react";
+import fishImg from '../assets/fish.png';
+
+import '../styles/Quiz.css';
 
 export function useFish() {
   const [numFish, setNumFish] = useState(0);
@@ -24,7 +21,11 @@ export function useFish() {
         return;
       }
 
-      const { data, error: dataRetrievalError } = await supabase.from("profiles").select("num_fish").eq("user_id", user.id).single();
+      const { data, error: dataRetrievalError } = await supabase
+        .from('profiles')
+        .select('num_fish')
+        .eq('user_id', user.id)
+        .single();
 
       if (dataRetrievalError) {
         console.error(dataRetrievalError);
@@ -39,9 +40,9 @@ export function useFish() {
 
   const addFish = async (userId: string) => {
     const { data, error: addFishError } = await supabase
-      .from("profiles")
+      .from('profiles')
       .update({ num_fish: numFish + 1 })
-      .eq("user_id", userId);
+      .eq('user_id', userId);
 
     if (addFishError) {
       console.error(addFishError);
@@ -53,9 +54,9 @@ export function useFish() {
 
   const removeFish = async (userId: string) => {
     const { data, error: removeFishError } = await supabase
-      .from("profiles")
+      .from('profiles')
       .update({ num_fish: Math.max(numFish - 1, 0) })
-      .eq("user_id", userId);
+      .eq('user_id', userId);
 
     if (removeFishError) {
       console.error(removeFishError);
@@ -67,7 +68,7 @@ export function useFish() {
 
   const DisplayFish = () => {
     return (
-      <div aria-hidden="true">
+      <div aria-hidden='true'>
         {Array.from({ length: numFish }, (_, index) => {
           // Stable swim paths keep existing fish in place when the score changes.
           const duration = 10 + ((index * 7) % 9);
@@ -75,30 +76,34 @@ export function useFish() {
           return (
             <img
               key={index}
-              className="fish"
+              className='fish'
               src={fishImg}
-              alt=""
-              style={{ bottom: `${20 + ((index * 23 + 28) % 50)}%`, animationDelay: `${-phase * duration}s`, animationDuration: `${duration}s` }}
+              alt=''
+              style={{
+                bottom: `${20 + ((index * 23 + 28) % 50)}%`,
+                animationDelay: `${-phase * duration}s`,
+                animationDuration: `${duration}s`,
+              }}
             />
           );
         })}
       </div>
-    )
-  }
+    );
+  };
 
-  const DisplayScore = ({difficulty, setDifficulty}) => {
+  const DisplayScore = ({ difficulty, setDifficulty }) => {
     const difficultyChoices = [1, 2, 3];
-    const difficulties = ["Easy", "Medium", "Hard"];
+    const difficulties = ['Easy', 'Medium', 'Hard'];
 
     return (
       <>
-        <div className="scoreboard">Score: {numFish} fish</div>
+        <div className='scoreboard'>Score: {numFish} fish</div>
 
-        <div className="difficulty-button-container">
+        <div className='difficulty-button-container'>
           {difficultyChoices.map((difficultyChoice) => (
             <button
               key={difficultyChoice}
-              className={`difficulty-button ${difficulty === difficultyChoice ? " selected" : ""}`}
+              className={`difficulty-button ${difficulty === difficultyChoice ? ' selected' : ''}`}
               onClick={() => setDifficulty(difficultyChoice)}
             >
               {difficulties[difficultyChoice - 1]}
@@ -106,8 +111,8 @@ export function useFish() {
           ))}
         </div>
       </>
-    )
-  }
+    );
+  };
 
-  return { numFish, addFish, removeFish, DisplayFish, DisplayScore };
+  return { addFish, removeFish, DisplayFish, DisplayScore };
 }

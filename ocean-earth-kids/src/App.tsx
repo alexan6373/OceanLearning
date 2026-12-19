@@ -1,21 +1,22 @@
-import "./styles/App.css";
+import { useState } from 'react';
 
-import { AuthPage } from "./AuthPage/AuthPage";
-import { Quiz } from "./Quiz/Quiz";
-import { useAuth } from "./components/AuthContext";
-import { AnimalMap } from "./Map/Map";
+import { useAuth } from './components/AuthContext';
 
-import { useState } from "react";
+import { AuthPage } from './AuthPage/AuthPage';
+import { AnimalMap } from './Map/Map';
+import { Quiz } from './Quiz/Quiz';
+
+import './styles/App.css';
 
 function NavBar() {
-  const [view, setView] = useState("Quiz");
+  const [view, setView] = useState('Quiz');
 
   return (
     <>
-      {view === "Map" ? <AnimalMap /> : <Quiz />}
-      <nav className="rock-nav" aria-label="Ocean views">
-        {["Quiz", "Map"].map((name) => (
-          <button key={name} type="button" aria-pressed={view === name} onClick={() => setView(name)}>
+      {view === 'Map' ? <AnimalMap /> : <Quiz />}
+      <nav className='rock-nav' aria-label='Ocean views'>
+        {['Quiz', 'Map'].map((name) => (
+          <button key={name} type='button' aria-pressed={view === name} onClick={() => setView(name)}>
             {name}
           </button>
         ))}
@@ -29,14 +30,14 @@ function App() {
   const { isLoggedIn } = useAuth();
 
   return (
-    <main className="ocean-container">
-      <div className="water" />
+    <main className='ocean-container'>
+      <div className='water' />
 
-      <div className="bubbles">
+      <div className='bubbles'>
         {bubbleCount.map((_, index) => (
           <div
             key={index}
-            className="bubble"
+            className='bubble'
             style={{
               left: `${Math.random() * 100}%`,
               height: `${10 + Math.random() * 20}px`,
@@ -50,8 +51,8 @@ function App() {
 
       {isLoggedIn ? <NavBar /> : <AuthPage />}
 
-      <footer className="ocean-floor">
-        <div className="sand"></div>
+      <footer className='ocean-floor'>
+        <div className='sand'></div>
       </footer>
     </main>
   );
