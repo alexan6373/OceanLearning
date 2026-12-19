@@ -4,18 +4,15 @@ export function SignUp({ setAuthMode, email, setEmail, password, setPassword, pa
   return (
     <div className="auth-page">
       <h1>Create an account</h1>
-      
       <p>Enter an email and password to make an account.</p>
       <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" required />
       <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required />
-      
       {passwordRequirements.map((requirement) => (
         <p key={requirement.key} style={{ color: requirement.isValid === true ? "green" : "red" }}>
           {requirement.isValid === true ? "✓" : "✗"}
           {requirement.label}
         </p>
       ))}
-
       <button
         type="submit"
         onClick={signUp}
@@ -25,7 +22,6 @@ export function SignUp({ setAuthMode, email, setEmail, password, setPassword, pa
       >
         Sign Up
       </button>
-     
       Already have an account?
       <button
         className="logInButton"

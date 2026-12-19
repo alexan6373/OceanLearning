@@ -1,7 +1,7 @@
 import "../styles/Login.css";
 
 import { useAuth } from "../components/AuthContext";
-import { supabase } from "../components/supabaseClient";
+import { supabase } from "../components/SupabaseClient";
 import { useState, useEffect } from "react";
 
 export function useAuthentication() {
@@ -79,7 +79,6 @@ export function useAuthentication() {
     password,
     setPassword,
 
-    
     passwordRequirements,
     isPasswordValid,
 

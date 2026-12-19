@@ -5,12 +5,15 @@ import turtleImg from "../assets/turtle.webp";
 import fishImg from "../assets/fish.png";
 import squidImg from "../assets/squid.webp";
 import { useAuth } from "../components/AuthContext";
-import { supabase } from "../components/supabaseClient";
+import { supabase } from "../components/SupabaseClient";
+import { useFish } from "./HandleScore";
+
+import { Subscribe } from "./SubscribeBox";
+import { LogOutBox } from "./LogoutBox";
 
 import { useEffect, useState } from "react";
 
 const answerFields = { A: "option_a", B: "option_b", C: "option_c" } as const;
-
 type Question = {
   question_text: string;
   difficulty: 1 | 2 | 3;
@@ -22,116 +25,30 @@ type Question = {
 };
 
 export function Quiz() {
-  const { setIsLoggedIn, userData, setUserData } = useAuth();
-
-  // Clicking the squid to enable subscribe box
+  const { userData, logout } = useAuth();
+  const { numFish, addFish, removeFish, DisplayFish, DisplayScore } = useFish();
   const [displaySubscribe, setDisplaySubscribe] = useState(false);
 
-  const openSubscribeBox = () => {
+  const toggleSubscribeBox = () => {
     setDisplayQuiz(false);
     setDisplayLogOut(false);
     setDisplaySubscribe((prev) => !prev);
   };
 
-  const handleSubscribe = (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setDisplaySubscribe(false);
-    setDisplayQuiz(false);
-  };
-
-  // Clicking the turtle to enable log out box
-  const logout = async () => {
-    const { error } = await supabase.auth.signOut();
-
-    if (error) {
-      console.error(error);
-      return;
-    }
-
-    setUserData(null);
-    setIsLoggedIn(false);
-  };
-
   const [displayLogOut, setDisplayLogOut] = useState(false);
 
-  const openLogoutBox = () => {
+  const toggleLogoutBox = () => {
     setDisplaySubscribe(false);
     setDisplayQuiz(false);
     setDisplayLogOut((prev) => !prev);
   };
 
-  const handleLogOut = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    setDisplaySubscribe(false);
-    setDisplayQuiz(false);
-    setDisplayLogOut(false);
-    logout();
-  };
-
-  // ---------------------
-  // Deals with fish logic
-  // ---------------------
-  const [numFish, setNumFish] = useState(0);
-
-  useEffect(() => {
-    const loadFish = async () => {
-      const {
-        data: { user },
-        error: userError,
-      } = await supabase.auth.getUser();
-
-      if (userError || !user) {
-        console.error(userError);
-        return;
-      }
-
-      const { data, error: dataRetrievalError } = await supabase.from("profiles").select("num_fish").eq("user_id", user.id).single();
-
-      if (dataRetrievalError) {
-        console.error(dataRetrievalError);
-        return;
-      }
-
-      setNumFish(data.num_fish ?? 0);
-    };
-
-    loadFish();
-  }, []);
-
-  const addFish = async (userId: string) => {
-    const { data, error: addFishError } = await supabase
-      .from("profiles")
-      .update({ num_fish: numFish + 1 })
-      .eq("user_id", userId);
-
-    if (addFishError) {
-      console.error(addFishError);
-      return;
-    }
-
-    setNumFish(numFish + 1);
-  };
-
-  const removeFish = async (userId: string) => {
-    const { data, error: removeFishError } = await supabase
-      .from("profiles")
-      .update({ num_fish: Math.max(numFish - 1, 0) })
-      .eq("user_id", userId);
-
-    if (removeFishError) {
-      console.error(removeFishError);
-      return;
-    }
-
-    setNumFish(Math.max(numFish - 1, 0));
-  };
-
-  // ---------------------
+  // ------------------------------------------------------------------
   // Deals with quiz logic
-  // ---------------------
-
+  // ------------------------------------------------------------------
   const [difficulty, setDifficulty] = useState(1);
-  const difficultyMap = { 1: "Easy", 2: "Medium", 3: "Hard" };
+  const difficultyChoices = [1, 2, 3];
+  const difficulties = ["Easy", "Medium", "Hard"];
 
   const [displayQuiz, setDisplayQuiz] = useState(false);
   const [randomQuestion, setRandomQuestion] = useState<Question | null>(null);
@@ -196,8 +113,8 @@ export function Quiz() {
       return (
         <div className="question-form">
           <form onSubmit={handleSubmit}>
-            {randomQuestion.question_text}
-            Difficulty: {difficultyMap[randomQuestion.difficulty]}
+            {randomQuestion.question_text} <br /> <br />
+            Difficulty: {difficulties[randomQuestion.difficulty]} <br /> <br />
             {answerChoices.map((answerChoice) => (
               <button key={answerChoice} className="answer-button" onClick={() => setSelectedAnswer(answerChoice)}>
                 {"    " + randomQuestion[answerFields[answerChoice]]}
@@ -212,11 +129,9 @@ export function Quiz() {
           {selectedAnswer === randomQuestion.correct_answer ? (
             "CORRECT"
           ) : (
-            <>
-              {"Unforunately that is not correct. The correct answer is '" + correctAnswer + "'"}
-            </>
-          )}{" "} <br /> <br />
-          
+            <>{"Unforunately that is not correct. The correct answer is '" + correctAnswer + "'"}</>
+          )}{" "}
+          <br /> <br />
           {"Explanation: " + randomQuestion.explanation} <br /> <br />
           <button className="submit-quiz" onClick={nextQuestion}>
             Next Question
@@ -225,82 +140,29 @@ export function Quiz() {
       );
     }
   };
-
-  const difficultyChoices = [1, 2, 3];
-  const difficulties = ["Easy", "Medium", "Hard"];
-
+  
   return (
     <div className="animals">
       <div className="octopus">
         <img src={octopusImg} className="octopus-image" onClick={startQuiz} />
       </div>
-
       <div className="quiz-area">{displayQuiz && displayQuestion()}</div>
 
-      {displayLogOut && (
-        <div className="logout-box">
-          <h1>Would you like to log out?</h1>
-          <button className="submit-button" onClick={handleLogOut}>
-            Yes
-          </button>{" "}
-          
-          <button className="submit-button" onClick={() => setDisplayLogOut(false)}>
-            No
-          </button>
-        </div>
-      )}
-
       <div className="turtle">
-        <img src={turtleImg} className="turtle-image" onClick={openLogoutBox} />
+        <img src={turtleImg} className="turtle-image" onClick={toggleLogoutBox} />
       </div>
-
-      {displaySubscribe && (
-        <div className="subscribe-box">
-          <h1>Subscribe to receive fun emails about the environment and sustainability.</h1>
-
-          <form className="subscribeForm" onSubmit={handleSubscribe}>
-            <input type="email" placeholder="Email" required />
-            <button type="submit" className="submit-button">
-              Submit
-            </button>
-          </form>
-        </div>
-      )}
+      {displayLogOut && <LogOutBox setDisplayLogOut={setDisplayLogOut}/>}  
 
       <div className="squid">
-        <img src={squidImg} className="squid-image" onClick={openSubscribeBox} />
+        <img src={squidImg} className="squid-image" onClick={toggleSubscribeBox} />
       </div>
+      {displaySubscribe && <Subscribe setDisplaySubscribe={setDisplaySubscribe} />}
 
-      <div aria-hidden="true">
-        {Array.from({ length: numFish }, (_, index) => {
-          // Stable swim paths keep existing fish in place when the score changes.
-          const duration = 10 + ((index * 7) % 9);
-          const phase = (0.55 + index * 0.618) % 1;
-          return (
-            <img
-              key={index}
-              className="fish"
-              src={fishImg}
-              alt=""
-              style={{ bottom: `${20 + ((index * 23 + 28) % 50)}%`, animationDelay: `${-phase * duration}s`, animationDuration: `${duration}s` }}
-            />
-          );
-        })}
-      </div>
+      <DisplayFish />
 
-      <div className="scoreboard">Score: {numFish} fish</div>
+      <DisplayScore difficulty={difficulty} setDifficulty={setDifficulty}
+      />
 
-      <div className="difficulty-button-container">
-        {difficultyChoices.map((difficultyChoice) => (
-          <button
-            key={difficultyChoice}
-            className={`difficulty-button ${difficulty === difficultyChoice ? " selected" : ""}`}
-            onClick={() => setDifficulty(difficultyChoice)}
-          >
-            {difficulties[difficultyChoice - 1]}
-          </button>
-        ))}
-      </div>
     </div>
   );
 }
